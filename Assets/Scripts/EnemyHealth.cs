@@ -5,9 +5,11 @@ public class EnemyHealth : MonoBehaviour
     public int maxHealth = 3;
     public bool scaleWithStage = true;
     private int currentHealth;
+    private EnemyHitFlash hitFlash;
 
     private void Start()
     {
+        hitFlash = GetComponent<EnemyHitFlash>();
         if (!scaleWithStage)
         {
             currentHealth = maxHealth;
@@ -32,6 +34,11 @@ public class EnemyHealth : MonoBehaviour
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
+        if(hitFlash != null)
+        {
+            hitFlash.PlayHitFlash();
+        }
+
         if (currentHealth <= 0)
         {
             Score score = GetComponent<Score>();

@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 2801089442624020767}
   - component: {fileID: 3209665441143515858}
   - component: {fileID: 417398691531961072}
+  - component: {fileID: 2530642717670550430}
   m_Layer: 3
   m_Name: Enemy
   m_TagString: Untagged
@@ -228,6 +229,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc94a3509d5a33b4ea43c54abb92564a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveEnemy
+--- !u!114 &2530642717670550430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92819248076257040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f415ea553ecf28c42861e22afe47b541, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitFlash
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.06
+  flashIntensity: 1
+  spriteRenderer: {fileID: 2704448680354106223}
 --- !u!1 &2837060530634964031
 GameObject:
   m_ObjectHideFlags: 0

@@ -8,6 +8,6 @@ public class ScoreUI : MonoBehaviour
 
     private void Update()
     {
-        scoreText.text = "Score: " + scoreManager.currentScore.ToString("D10");
+        scoreText.text = scoreManager.currentScore.ToString("D10");
     }
 }

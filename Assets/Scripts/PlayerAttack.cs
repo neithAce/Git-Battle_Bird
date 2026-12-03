@@ -13,6 +13,11 @@ public class PlayerAttack : MonoBehaviour
 
     private void Update()
     {
+        if(Time.timeScale == 0f)
+        {
+            return;
+        }
+
         if (tripleShotActive)
         {
             tripleShotTimer -= Time.deltaTime;
@@ -22,7 +27,10 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
-        if (Input.GetKey(KeyCode.Space) && Time.time >= nextFireTime)
+        int controlMode = PlayerPrefs.GetInt("ControlMode", 0);
+        bool shootInput = controlMode == 0 ? Input.GetKey(KeyCode.Space) : Input.GetMouseButton(0);
+
+        if(shootInput && Time.time >= nextFireTime)
         {
             Shoot();
             nextFireTime = Time.time + fireRate;

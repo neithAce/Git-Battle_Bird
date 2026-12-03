@@ -12,6 +12,8 @@ public class PauseManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         pausePanel.SetActive(false);
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
     }
 
     private void Update()
@@ -43,6 +45,8 @@ public class PauseManager : MonoBehaviour
     {
         isPaused = true;
         pausePanel.SetActive(true);
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.PlayPauseMusic();
@@ -62,17 +66,37 @@ public class PauseManager : MonoBehaviour
         }
 
         Time.timeScale = 1f;
+        ApplyGameplayCursor();
+    }
+
+    private void ApplyGameplayCursor()
+    {
+        int controlMode = PlayerPrefs.GetInt("ControlMode", 0);
+        if(controlMode == 1)
+        {
+            Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.Locked;
+        }
+        else
+        {
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+        }
     }
 
     public void Retry()
     {
         Time.timeScale = 1f;
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
         SceneManager.LoadScene("GameScene");
     }
 
     public void Home()
     {
         Time.timeScale = 1f;
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
         SceneManager.LoadScene("MainMenu");
     }
 }
