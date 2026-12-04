@@ -260,7 +260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f415ea553ecf28c42861e22afe47b541, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitFlash
-  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashColor: {r: 1, g: 1, b: 1, a: 0.87058824}
   flashDuration: 0.06
   flashIntensity: 1
   spriteRenderer: {fileID: 8565065719303053464}
